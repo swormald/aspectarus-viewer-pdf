@@ -4,13 +4,13 @@
   "repoType": "viewer-document",
   "name": "PDF viewer",
   "accepts": [
-    "aspectaris.ot-papers.v1"
+    "aspectarus.ot-papers.v1"
   ],
   "entrypoints": {
     "module": "src/viewer.js",
     "stylesheet": "src/style.css",
     "icon": "src/icon.svg",
-    "site": "https://swormald.github.io/aspectaris-viewer-pdf/"
+    "site": "https://swormald.github.io/aspectarus-viewer-pdf/"
   },
   "displayName": "PDF viewer"
 }
