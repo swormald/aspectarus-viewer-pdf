@@ -33,7 +33,7 @@ async function mountPdf(container, url, title) {
     const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
     const frame = element(document, 'iframe', null, 'publication-detail__frame');
     frame.title = title + ' PDF';
-    frame.addEventListener('load', () => URL.revokeObjectURL(blobUrl), { once: true });
+    document.defaultView.addEventListener('pagehide', () => URL.revokeObjectURL(blobUrl), { once: true });
     frame.src = blobUrl;
     container.replaceChildren(frame);
   } catch {
