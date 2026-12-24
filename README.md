@@ -15,3 +15,7 @@ There is no build step. Serve the repo with any static file server and open `/vi
 
 PDF pages are drawn by [PDF.js](https://mozilla.github.io/pdf.js/) (Apache-2.0), loaded from jsDelivr.
 The paper in the demo is by Longo et al. (2015), licensed CC BY 4.0.
+
+## License
+
+[GPL-3.0](LICENSE). A repo that copies this code must use the same license. Third-party material keeps its own license, as listed above.
