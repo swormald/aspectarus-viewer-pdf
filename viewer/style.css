@@ -1,0 +1,116 @@
+.pdf-viewer {
+  container-type: size;
+  height: 100%;
+  color: #453724;
+  background: #f6f5f0;
+  font: 1rem/1.5 'Archivo Variable', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+.pdf-viewer * { box-sizing: border-box; }
+.pdf-viewer a { color: inherit; }
+.pdf-viewer :focus-visible { outline: 3px solid #6d3e0c; outline-offset: 2px; }
+
+.pdf-viewer__layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 24%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+
+.pdf-viewer__details {
+  overflow: auto;
+  padding: 1rem;
+  background: #3d523d;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.pdf-viewer__details:empty { display: none; }
+.pdf-viewer__details:empty + .pdf-viewer__pane { grid-column: 1 / -1; }
+.pdf-viewer__details h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+.pdf-viewer__details ul { padding-left: 1.2rem; }
+.pdf-viewer__details :focus-visible { outline-color: #fa9631; }
+
+.pdf-viewer__pane { display: flex; flex-direction: column; min-width: 0; }
+.pdf-viewer__message { margin: 1rem; }
+
+.pdf-viewer__toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: .4rem .75rem;
+  border-bottom: 1px solid #d1cebf;
+  white-space: nowrap;
+}
+
+.pdf-viewer__toolbar button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #597659;
+  border-radius: .25rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pdf-viewer__toolbar button:disabled { opacity: .5; cursor: default; }
+.pdf-viewer__toolbar output { min-width: 3rem; text-align: center; }
+.pdf-viewer__position { margin: 0 auto; }
+
+.pdf-viewer__pages {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: .75rem;
+  background: #d1cebf;
+}
+
+.pdf-viewer__pages:focus-visible { outline-offset: -3px; }
+
+.pdf-viewer__page {
+  position: relative;
+  margin: 0 auto .75rem;
+  background: #fff;
+}
+
+.pdf-viewer__page canvas { display: block; width: 100%; height: 100%; }
+
+/* Invisible, selectable text over each page. pdf.js sets the --font-height, --scale-x, --rotate and
+   --min-font-size of each piece. */
+.pdf-viewer__text {
+  --min-font-size: 1;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  line-height: 1;
+  text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+}
+
+.pdf-viewer__text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+.pdf-viewer__text > :not(.markedContent),
+.pdf-viewer__text .markedContent span:not(.markedContent) {
+  font-size: calc(var(--total-scale-factor) * var(--min-font-size) * var(--font-height, 0));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(calc(1 / var(--min-font-size)));
+}
+
+.pdf-viewer__text .markedContent { display: contents; }
+
+@container (max-width: 720px) {
+  .pdf-viewer__layout { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+  .pdf-viewer__details { grid-row: 2; max-height: 34cqh; }
+  .pdf-viewer__pane { grid-row: 1; }
+}

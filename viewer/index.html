@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aspectarus PDF viewer</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    html, body, #viewer { height: 100%; margin: 0; }
+  </style>
+</head>
+<body>
+  <main id="viewer"></main>
+  <script type="module">
+    import { mount } from './viewer.js';
+
+    const records = [
+      {
+        "id": "doi:10.1111/acel.12338",
+        "catalog_id": "0008",
+        "title": "Interventions to Slow Aging in Humans: Are We Ready?",
+        "author_citation": "Longo VD, Antebi A, Bartke A, Barzilai N, Brown-Borg HM, Caruso C, Curiel TJ, de Cabo R, de Cabo R, Franceschi C, Gems D, Ingram DK, Johnson TE, Kennedy BK, Kenyon C, Klein S, Kopchick JJ, Lepperdinger G, Madeo F, Mirisola MG, Mitchell JR, Passarino G, Rudolph KL, Sedivy JM, Shadel GS, Sinclair DA, Spindler SR, Suh Y, Vijg J, Vinciguerra M, Fontana L.",
+        "record_url": "https://doi.org/10.1111/acel.12338",
+        "identifiers": {
+          "doi": "10.1111/acel.12338",
+          "pmid": "25902704"
+        },
+        "sources": [
+          {
+            "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4531065.1/PMC4531065.1.pdf",
+            "kind": "pdf",
+            "access": "external",
+            "provenance": [
+              "catalog_download"
+            ]
+          },
+          {
+            "url": "https://europepmc.org/articles/PMC4531065?pdf=render",
+            "kind": "pdf",
+            "access": "external",
+            "provenance": [
+              "bibliography"
+            ]
+          },
+          {
+            "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/acel.12338",
+            "kind": "pdf",
+            "access": "external",
+            "provenance": [
+              "openalex_location"
+            ],
+            "version": "published"
+          }
+        ],
+        "year": 2015,
+        "journal": "Aging cell",
+        "pdf_asset": {
+          "path": "pdfs/longo-2015-interventions-to-slow-aging-in-humans.pdf",
+          "sha256": "aa101d9c08ed7043fda4618a97cb2ea5d57a9083df3b130938122756a442178c",
+          "bytes": 177751,
+          "license": "CC-BY-4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      }
+    ];
+    mount(document.querySelector('#viewer'), {
+      data: [{
+        format: 'aspectarus.publications.v1',
+        url: 'https://raw.githubusercontent.com/swormald/aspectarus-db-publications/0000000000000000000000000000000000000000/db/records.json',
+        records,
+      }],
+    });
+  </script>
+</body>
+</html>

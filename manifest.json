@@ -2,18 +2,14 @@
   "$schema": "https://swormald.github.io/aspectarus/schema/v1/manifest.schema.json",
   "schemaVersion": 1,
   "id": "bb4745cb-302f-5127-82ed-64536db6eb02",
-  "repoType": "viewer-document",
   "name": "PDF viewer",
-  "accepts": [
-    "aspectarus.publications.v1"
-  ],
-  "entrypoints": {
-    "module": "src/viewer.js",
-    "stylesheet": "src/style.css",
-    "icon": "src/icon.svg",
-    "site": "https://swormald.github.io/aspectarus-viewer-pdf/"
-  },
-  "schemas": {
-    "aspectarus.publications.v1": "https://raw.githubusercontent.com/swormald/aspectarus-db-publications/674076450ce5a8944f4a551ce781dba60b045d22/schemas/publication.schema.json"
+  "description": "Shows one publication: its citation, links and PDF.",
+  "viewer": {
+    "module": "viewer/viewer.js",
+    "stylesheet": "viewer/style.css",
+    "icon": "viewer/icon.svg",
+    "accepts": {
+      "aspectarus.publications.v1": "https://raw.githubusercontent.com/swormald/aspectarus-db-publications/0000000000000000000000000000000000000000/db/schemas/publications.v1.schema.json"
+    }
   }
 }
