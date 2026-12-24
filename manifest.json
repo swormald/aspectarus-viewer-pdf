@@ -5,7 +5,7 @@
   "repoType": "viewer-document",
   "name": "PDF viewer",
   "accepts": [
-    "aspectarus.ot-papers.v1"
+    "aspectarus.publications.v1"
   ],
   "entrypoints": {
     "module": "src/viewer.js",
@@ -13,8 +13,7 @@
     "icon": "src/icon.svg",
     "site": "https://swormald.github.io/aspectarus-viewer-pdf/"
   },
-  "displayName": "PDF viewer",
   "schemas": {
-    "aspectarus.ot-papers.v1": "https://raw.githubusercontent.com/swormald/aspectarus-db-ot-publications/be20f25efbe3473fcc5edf1a11ef26317e4de791/schemas/ot-papers.v1.schema.json"
+    "aspectarus.publications.v1": "https://raw.githubusercontent.com/swormald/aspectarus-db-publications/674076450ce5a8944f4a551ce781dba60b045d22/schemas/publication.schema.json"
   }
 }

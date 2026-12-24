@@ -1,7 +1,18 @@
 # Aspectarus PDF viewer
 
-Renders one publication record in the main viewer. The host supplies the paper and a map of organization records by UUID. The viewer opens a readable PDF or embeddable website when the paper opens. A separate `detailsContainer` receives the citation, study details, and source links while the main container displays the full-size preview.
+Shows one `aspectarus.publications.v1` record: its citation, links and PDF.
 
-Import `renderPublication` from `src/viewer.js` and include `src/style.css`. The viewer accepts the `aspectarus.ot-papers.v1` publication format.
+```js
+import { renderPublication } from './src/viewer.js'; // and include src/style.css
 
-[Standalone viewer demo](https://swormald.github.io/aspectarus-viewer-pdf/)
+renderPublication(container, { paper, assetsBase, detailsContainer });
+```
+
+- `paper`: the record.
+- `assetsBase`: the URL of the db's snapshot. `pdf_asset.path` is relative to it.
+- `detailsContainer`: receives the citation and links. The PDF fills `container`.
+
+A PDF stored in the db opens in the viewer. PDFs on publisher sites are shown as links,
+because those sites don't let other pages load them.
+
+[Demo](https://swormald.github.io/aspectarus-viewer-pdf/)

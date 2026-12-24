@@ -45,38 +45,119 @@
     import { renderPublication } from './src/viewer.js';
 
     const paper = {
-      "title": "A systematic review of Ayres Sensory Integration intervention for children with autism",
-      "year": 2019,
-      "author": "Schoen et al.",
-      "design": "Systematic review",
-      "age": "4–12 years (scope of review)",
-      "strategy": "Ayres Sensory Integration",
-      "population": "Autism and sensory differences",
-      "outcome": "Participation and functional outcomes",
-      "source": "https://jdc.jefferson.edu/otfp/70/",
-      "organizations": [
+      "id": "doi:10.1111/acel.12338",
+      "catalog_id": "0008",
+      "title": "Interventions to Slow Aging in Humans: Are We Ready?",
+      "author_citation": "Longo VD, Antebi A, Bartke A, Barzilai N, Brown-Borg HM, Caruso C, Curiel TJ, de Cabo R, de Cabo R, Franceschi C, Gems D, Ingram DK, Johnson TE, Kennedy BK, Kenyon C, Klein S, Kopchick JJ, Lepperdinger G, Madeo F, Mirisola MG, Mitchell JR, Passarino G, Rudolph KL, Sedivy JM, Shadel GS, Sinclair DA, Spindler SR, Suh Y, Vijg J, Vinciguerra M, Fontana L.",
+      "record_url": "https://doi.org/10.1111/acel.12338",
+      "identifiers": {
+        "doi": "10.1111/acel.12338",
+        "pmid": "25902704"
+      },
+      "sources": [
         {
-          "id": "376388a6-3c8f-5035-88ee-87830372e1c4",
-          "role": "Research affiliation or study collaborator",
-          "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6590432/"
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC4531065.1/PMC4531065.1.pdf",
+          "kind": "pdf",
+          "access": "external",
+          "provenance": [
+            "catalog_download"
+          ]
+        },
+        {
+          "url": "https://europepmc.org/articles/PMC4531065?pdf=render",
+          "kind": "pdf",
+          "access": "external",
+          "provenance": [
+            "bibliography"
+          ]
+        },
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/acel.12338",
+          "kind": "pdf",
+          "access": "external",
+          "provenance": [
+            "openalex_location"
+          ],
+          "version": "published"
+        },
+        {
+          "url": "https://doi.org/10.1111/acel.12338",
+          "kind": "landing_page",
+          "access": "external",
+          "provenance": [
+            "publication_identifier",
+            "openalex_location"
+          ],
+          "version": "published"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/?term=10.1111/acel.12338%5BAID%5D",
+          "kind": "landing_page",
+          "access": "external",
+          "provenance": [
+            "pubmed"
+          ]
+        },
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/4531065",
+          "kind": "landing_page",
+          "access": "external",
+          "provenance": [
+            "openalex_location"
+          ],
+          "version": "published"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4531065/",
+          "kind": "landing_page",
+          "access": "external",
+          "provenance": [
+            "openalex_location"
+          ],
+          "version": "published"
+        },
+        {
+          "url": "https://digitalcommons.wustl.edu/open_access_pubs/4017",
+          "kind": "landing_page",
+          "access": "external",
+          "provenance": [
+            "openalex_location"
+          ],
+          "version": "preprint_or_submission"
+        },
+        {
+          "url": "https://repository.publisso.de/resource/frl:6405113",
+          "kind": "landing_page",
+          "access": "external",
+          "provenance": [
+            "openalex_location"
+          ],
+          "version": "preprint_or_submission"
+        },
+        {
+          "url": "http://hdl.handle.net/10447/145424",
+          "kind": "landing_page",
+          "access": "external",
+          "provenance": [
+            "openalex_location"
+          ],
+          "version": "preprint_or_submission"
         }
       ],
-      "summary": "A systematic review of Ayres Sensory Integration studies that applied Council for Exceptional Children evidence standards.",
-      "embed": false,
+      "year": 2015,
+      "journal": "Aging cell",
       "pdf_asset": {
-        "path": "data/pdfs/schoen-asi-review.pdf",
-        "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6590432.1/PMC6590432.1.pdf",
+        "path": "pdfs/longo-2015-interventions-to-slow-aging-in-humans.pdf",
+        "sha256": "aa101d9c08ed7043fda4618a97cb2ea5d57a9083df3b130938122756a442178c",
+        "bytes": 177751,
         "license": "CC-BY-4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/",
-        "sha256": "3bf312d9103ee49af8711c6892a842bc3d1c5d6d2df828e634bbc96334808aa9",
-        "changes": "None"
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
       }
     };
     renderPublication(document.querySelector('#paper'), {
-      detailsContainer: document.querySelector('#details'),
-      assetsBase: 'https://raw.githubusercontent.com/swormald/aspectarus-db-ot-publications/2ba4eb709c121cee9c203adc9e6262da40c89e4d/manifest.json',
       paper,
-      organizations: new Map([["376388a6-3c8f-5035-88ee-87830372e1c4", {"name": "Thomas Jefferson University · Schaaf Laboratory", "website": "https://research.jefferson.edu/labs/researcher/schaaf-laboratory/publications.html"}]]),
+      assetsBase: 'https://raw.githubusercontent.com/swormald/aspectarus-db-publications/674076450ce5a8944f4a551ce781dba60b045d22/data/publications.jsonl',
+      detailsContainer: document.querySelector('#details'),
     });
   </script>
 </body>
