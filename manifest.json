@@ -9,7 +9,7 @@
     "stylesheet": "viewer/style.css",
     "icon": "viewer/icon.svg",
     "accepts": {
-      "aspectarus.publications.v1": "https://raw.githubusercontent.com/swormald/aspectarus-db-publications/0000000000000000000000000000000000000000/db/schemas/publications.v1.schema.json"
+      "aspectarus.publications.v1": "https://raw.githubusercontent.com/swormald/aspectarus-db-publications/94c4d5193fa3e1483daedd4916817f088063a15c/db/schemas/publications.v1.schema.json"
     }
   }
 }
