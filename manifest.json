@@ -4,12 +4,15 @@
   "id": "bb4745cb-302f-5127-82ed-64536db6eb02",
   "name": "PDF viewer",
   "description": "Shows one publication: its citation, links and PDF.",
-  "viewer": {
-    "module": "viewer/viewer.js",
-    "stylesheet": "viewer/style.css",
-    "icon": "viewer/icon.svg",
-    "accepts": {
-      "aspectarus.publications.v1": "https://raw.githubusercontent.com/swormald/aspectarus-db-longevity-publications/f5284f028c2dcd0705ba43883246503df94c9cea/db/schemas/publications.v1.schema.json"
+  "viewers": {
+    "reader": {
+      "name": "PDF viewer",
+      "preview": "viewer/preview.jpg",
+      "module": "viewer/viewer.js",
+      "stylesheet": "viewer/style.css",
+      "accepts": {
+        "aspectarus.publications.v1": "https://raw.githubusercontent.com/swormald/aspectarus-db-longevity-publications/f5284f028c2dcd0705ba43883246503df94c9cea/db/schemas/publications.v1.schema.json"
+      }
     }
   }
 }
