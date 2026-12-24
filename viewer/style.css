@@ -21,8 +21,8 @@
 .pdf-viewer__details {
   overflow: auto;
   padding: 1rem;
-  background: #3d523d;
-  color: #fff;
+  border-right: 1px solid #3d523d;
+  color: #3d523d;
   overflow-wrap: anywhere;
 }
 
@@ -30,9 +30,20 @@
 .pdf-viewer__details:empty + .pdf-viewer__pane { grid-column: 1 / -1; }
 .pdf-viewer__details h1 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
 .pdf-viewer__details ul { padding-left: 1.2rem; }
-.pdf-viewer__details :focus-visible { outline-color: #fa9631; }
 
-.pdf-viewer__pane { display: flex; flex-direction: column; min-width: 0; }
+.pdf-viewer__pane { position: relative; display: flex; flex-direction: column; min-width: 0; }
+
+/* A shadow drawn as engineering hatching over the PDF. */
+.pdf-viewer__details:not(:empty) + .pdf-viewer__pane::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 0;
+  width: 10px;
+  content: '';
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1-1l8 8M-1 5l2 2M5-1l2 2' stroke='%23212E21' stroke-width='.75'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
 .pdf-viewer__message { margin: 1rem; }
 
 .pdf-viewer__toolbar {
@@ -40,17 +51,16 @@
   align-items: center;
   flex-wrap: wrap;
   gap: .5rem;
-  padding: .4rem .75rem;
-  border-bottom: 1px solid #d1cebf;
+  padding: .4rem 1.25rem;
+  border-bottom: 1px solid #3d523d;
   white-space: nowrap;
 }
 
 .pdf-viewer__toolbar button {
   width: 2.25rem;
   height: 2.25rem;
-  border: 1px solid #597659;
-  border-radius: .25rem;
-  background: #fff;
+  border: 1px solid #3d523d;
+  background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -67,7 +77,7 @@
   overflow: auto;
   scrollbar-gutter: stable;
   padding: .75rem;
-  background: #d1cebf;
+  background: #fff;
 }
 
 .pdf-viewer__pages:focus-visible { outline-offset: -3px; }
@@ -75,6 +85,7 @@
 .pdf-viewer__page {
   position: relative;
   margin: 0 auto .75rem;
+  outline: 1px solid #3d523d;
   background: #fff;
 }
 
@@ -111,6 +122,7 @@
 
 @container (max-width: 720px) {
   .pdf-viewer__layout { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
-  .pdf-viewer__details { grid-row: 2; max-height: 34cqh; }
+  .pdf-viewer__details { grid-row: 2; max-height: 34cqh; border-right: 0; border-top: 1px solid #3d523d; }
+  .pdf-viewer__details:not(:empty) + .pdf-viewer__pane::before { inset: auto 0 0; width: auto; height: 10px; }
   .pdf-viewer__pane { grid-row: 1; }
 }
