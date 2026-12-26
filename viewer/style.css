@@ -37,7 +37,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: .5rem;
-  padding: .4rem 1.25rem;
+  padding: .4rem calc(1.25rem + var(--inset-right, 0px)) .4rem 1.25rem;
   border-bottom: 1px solid var(--ink);
   background: var(--paper);
   white-space: nowrap;
@@ -63,7 +63,7 @@
   min-height: 0;
   overflow: auto;
   scrollbar-gutter: stable;
-  padding: .75rem;
+  padding: .75rem calc(.75rem + var(--inset-right, 0px)) .75rem .75rem;
 }
 
 .pdf-viewer__pages:focus-visible { outline-offset: -3px; }
