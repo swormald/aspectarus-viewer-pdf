@@ -113,6 +113,7 @@ async function showPdf(pane, url, paper, signal) {
   const fail = (error) => {
     if (signal.aborted) return;
     console.error(error);
+    pane.ariaBusy = 'false';
     pane.replaceChildren(message('The PDF could not be shown here. Use the PDF link instead.'));
   };
 
@@ -217,6 +218,7 @@ async function showPdf(pane, url, paper, signal) {
       for (const page of pages) if (page.visible) draw(page);
     };
     layout();
+    pane.ariaBusy = 'false';
 
     const visibility = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
@@ -279,6 +281,7 @@ export function mount(container, { data, selected }) {
     const pdf = webUrl(paper.pdf_asset?.path, url);
     info.replaceChildren(...details(paper, pdf));
     info.scrollTop = 0;
+    pane.ariaBusy = String(Boolean(pdf));
     if (pdf) showPdf(pane, pdf, paper, loading.signal);
     else pane.replaceChildren(message('This paper isn’t stored in the db. Open it from one of its links.'));
   };
