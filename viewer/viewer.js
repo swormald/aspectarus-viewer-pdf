@@ -31,30 +31,6 @@ function message(text) {
   return node;
 }
 
-function details(paper, pdf) {
-  const links = element('ul');
-  const addLink = (label, href) => href && links.append(element('li', '', link(label, href)));
-  addLink('Publication record', webUrl(paper.record_url));
-  addLink('PDF', pdf);
-  for (const { url, kind, access } of paper.sources) {
-    const href = webUrl(url);
-    if (href && kind === 'pdf' && access === 'external') addLink(`PDF · ${new URL(href).hostname.replace(/^www\./, '')}`, href);
-  }
-
-  const nodes = [
-    element('h1', '', paper.title),
-    element('p', '', [paper.journal, paper.year].filter(Boolean).join(' · ')),
-    element('p', '', paper.author_citation),
-    links,
-  ];
-  if (pdf) {
-    const { license, license_url } = paper.pdf_asset;
-    const href = webUrl(license_url);
-    nodes.push(element('p', '', 'PDF licence: ', href ? link(license, href) : license));
-  }
-  return nodes;
-}
-
 // Starts pdf.js's worker. pdf.js would start a module worker, which browsers refuse in a sandboxed frame without
 // an origin, but a classic worker that imports the module is allowed. Without a worker, pdf.js uses the page's thread.
 function startWorker(pdfjs, signal) {
@@ -253,9 +229,7 @@ async function showPdf(pane, url, paper, signal) {
 
 // Shows the selected publication, or else the first one with a stored PDF. PDFs on other sites are links,
 // because publishers don't let other pages load them.
-export function mount(container, { data, selected }) {
-  const info = element('aside', 'pdf-viewer__details');
-  info.setAttribute('aria-label', 'Publication information');
+export function mount(container, { data, selected, onSelect }) {
   const pane = element('section', 'pdf-viewer__pane');
   pane.setAttribute('aria-label', 'Publication PDF');
 
@@ -273,21 +247,22 @@ export function mount(container, { data, selected }) {
     loading = new AbortController();
 
     if (!choice) {
-      info.replaceChildren();
       pane.replaceChildren(message('No publications found.'));
       return;
     }
     const { paper, url } = choice;
     const pdf = webUrl(paper.pdf_asset?.path, url);
-    info.replaceChildren(...details(paper, pdf));
-    info.scrollTop = 0;
     pane.ariaBusy = String(Boolean(pdf));
     if (pdf) showPdf(pane, pdf, paper, loading.signal);
-    else pane.replaceChildren(message('This paper isn’t stored in the db. Open it from one of its links.'));
+    else {
+      const page = webUrl(paper.record_url);
+      pane.replaceChildren(message('This paper’s PDF isn’t stored in the db.'), ...page ? [link('Open its publication page', page)] : []);
+    }
+    if (paper.id !== selected) onSelect?.(selected = paper.id);
   };
 
   show();
-  container.replaceChildren(element('div', 'pdf-viewer', element('div', 'pdf-viewer__layout', info, pane)));
+  container.replaceChildren(element('div', 'pdf-viewer', pane));
   return {
     update(changes) {
       if ('data' in changes) data = changes.data;
